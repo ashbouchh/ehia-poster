@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continental Coliseum EHIA Poster – Landscape</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0d1b2a;
+    --deep-blue: #152436;
+    --thunder-blue: #007AC1;
+    --thunder-orange: #EF3B24;
+    --gold: #F5A623;
+    --light: #e8edf3;
+    --white: #ffffff;
+    --text-dim: #8fa8c4;
+    --border: rgba(0,122,193,0.22);
+  }
+  body {
+    background: #b0bec5;
+    font-family: 'Barlow', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  /* POSTER: landscape ratio ~1.5:1 */
+  .poster {
+    width: 1500px;
+    height: 1000px;
+    background: var(--navy);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+  }
+  .poster::before {
+    content:''; position:absolute; top:-100px; right:-100px;
+    width:480px; height:480px; border-radius:50%;
+    background:radial-gradient(circle,rgba(0,122,193,0.10) 0%,transparent 70%);
+    pointer-events:none; z-index:0;
+  }
+  .poster::after {
+    content:''; position:absolute; bottom:-80px; left:200px;
+    width:380px; height:380px; border-radius:50%;
+    background:radial-gradient(circle,rgba(239,59,36,0.07) 0%,transparent 70%);
+    pointer-events:none; z-index:0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    flex-shrink:0;
+    background:linear-gradient(135deg,#080f18 0%,#0d1b2a 60%,#0e2236 100%);
+    border-bottom:3px solid var(--thunder-blue);
+    padding:16px 28px 14px;
+    display:flex; align-items:center; gap:20px;
+    position:relative; z-index:1;
+  }
+  .accent-bar {
+    width:5px; height:72px; border-radius:3px; flex-shrink:0;
+    background:linear-gradient(180deg,var(--thunder-orange) 0%,var(--thunder-blue) 100%);
+  }
+  .header-titles { flex:1; }
+  .eyebrow {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:9.5px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase;
+    color:var(--thunder-orange); margin-bottom:4px;
+  }
+  h1 {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:44px; font-weight:900;
+    text-transform:uppercase; letter-spacing:1px; line-height:1.0;
+  }
+  h1 .blue { color:var(--thunder-blue); }
+  h1 .sub {
+    font-size:24px; color:#b8cede; font-weight:400;
+    display:block; margin-top:2px;
+  }
+  .header-pills { display:flex; gap:8px; align-items:center; flex-shrink:0; }
+  .pill {
+    background:rgba(0,122,193,0.13);
+    border:1px solid rgba(0,122,193,0.4);
+    border-radius:4px; padding:7px 13px; text-align:center;
+  }
+  .pill-val {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:800; font-size:22px; line-height:1;
+    color:var(--thunder-blue);
+  }
+  .pill-val.or { color:var(--thunder-orange); }
+  .pill-val.gd { color:var(--gold); }
+  .pill-label { font-size:9px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; margin-top:2px; }
+  .header-meta {
+    text-align:right; flex-shrink:0;
+    border-left:1px solid var(--border); padding-left:18px;
+  }
+  .meta-name {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:1px;
+  }
+  .meta-detail { font-size:10.5px; color:var(--text-dim); margin-top:3px; line-height:1.65; }
+
+  /* ── INTRO BAND ── */
+  .intro-band {
+    flex-shrink:0;
+    background:var(--deep-blue);
+    border-bottom:1px solid var(--border);
+    padding:10px 28px;
+    position:relative; z-index:1;
+  }
+  .intro-text { font-size:10.5px; line-height:1.65; color:#a0bed6; }
+  .intro-text strong { color:var(--white); }
+
+  /* ── BODY: 5-col landscape ── */
+  .body {
+    flex:1;
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 0.95fr;
+    overflow:hidden;
+    position:relative; z-index:1;
+  }
+  .col {
+    padding:14px 16px;
+    border-right:1px solid var(--border);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .col:last-child { border-right:none; }
+
+  .col-strip { height:3px; border-radius:2px; margin-bottom:10px; flex-shrink:0; }
+  .s-blue   { background:var(--thunder-blue); }
+  .s-gold   { background:var(--gold); }
+  .s-orange { background:var(--thunder-orange); }
+  .s-teal   { background:#19b8a8; }
+  .s-purple { background:#8a63d2; }
+
+  .col-header-row {
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:10px; padding-bottom:8px;
+    border-bottom:1px solid var(--border); flex-shrink:0;
+  }
+  .col-num {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:900; font-size:24px; opacity:0.3; line-height:1;
+    color:var(--thunder-blue);
+  }
+  .col-icon { font-size:18px; line-height:1; }
+  .col-title {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.5px; line-height:1.2;
+  }
+
+  .section-label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:8.5px; font-weight:700;
+    letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--thunder-orange); margin-bottom:4px; flex-shrink:0;
+  }
+  .body-text {
+    font-size:10px; line-height:1.65; color:#88aec8;
+    margin-bottom:8px; flex-shrink:0;
+  }
+  .body-text strong { color:var(--light); }
+
+  .data-box {
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-left:3px solid var(--thunder-blue);
+    border-radius:3px; padding:6px 9px;
+    margin-bottom:7px; flex-shrink:0;
+  }
+  .data-box.or { border-left-color:var(--thunder-orange); }
+  .data-box.gd { border-left-color:var(--gold); }
+
+  .data-stat {
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:800; font-size:20px; line-height:1;
+    color:var(--thunder-blue);
+  }
+  .data-stat.or { color:var(--thunder-orange); }
+  .data-stat.gd { color:var(--gold); }
+  .data-desc { font-size:9.5px; color:var(--text-dim); margin-top:2px; line-height:1.4; }
+
+  .recs-list { list-style:none; margin-top:4px; flex-shrink:0; }
+  .recs-list li {
+    font-size:9.5px; color:#8fa8c4;
+    padding:3px 0 3px 12px; position:relative;
+    line-height:1.45; border-bottom:1px solid rgba(255,255,255,0.04);
+  }
+  .recs-list li:last-child { border-bottom:none; }
+  .recs-list li::before {
+    content:'›'; position:absolute; left:0;
+    color:var(--thunder-blue); font-size:12px; font-weight:700; line-height:1.1;
+  }
+  .recs-list li strong { color:var(--light); }
+
+  hr.micro { border:none; border-top:1px solid var(--border); margin:8px 0; flex-shrink:0; }
+
+  /* Timeline */
+  .timeline { position:relative; padding-left:14px; flex-shrink:0; }
+  .timeline::before {
+    content:''; position:absolute; left:3px; top:0; bottom:0; width:2px;
+    background:linear-gradient(180deg,var(--thunder-orange),var(--thunder-blue),transparent);
+  }
+  .tl-item { position:relative; margin-bottom:7px; }
+  .tl-item::before {
+    content:''; position:absolute; left:-12px; top:4px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--thunder-blue); border:1.5px solid var(--navy);
+  }
+  .tl-year { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:10px; color:var(--thunder-orange); }
+  .tl-text { font-size:9.5px; color:#8fa8c4; line-height:1.45; }
+
+  .tag-strip { display:flex; gap:5px; flex-wrap:wrap; margin:5px 0 8px; flex-shrink:0; }
+  .tag {
+    font-size:8.5px; font-family:'Barlow Condensed',sans-serif;
+    font-weight:600; text-transform:uppercase; letter-spacing:0.5px;
+    padding:2px 6px; border-radius:2px;
+    background:rgba(0,122,193,0.12); border:1px solid rgba(0,122,193,0.25);
+    color:var(--thunder-blue);
+  }
+
+  .conclusion-box {
+    background:linear-gradient(135deg,rgba(0,122,193,0.10),rgba(239,59,36,0.06));
+    border:1px solid rgba(0,122,193,0.28); border-radius:4px;
+    padding:10px 12px; margin-top:6px; flex-shrink:0;
+  }
+  .conclusion-text { font-size:10px; line-height:1.65; color:#a0bcd6; font-style:italic; }
+  .conclusion-text strong { color:var(--white); font-style:normal; }
+
+  .badge {
+    display:inline-block;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:8.5px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; padding:3px 8px; border-radius:2px; margin-bottom:7px;
+    background:rgba(239,59,36,0.18); color:var(--thunder-orange);
+    border:1px solid rgba(239,59,36,0.35); flex-shrink:0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    flex-shrink:0;
+    background:#070d14;
+    border-top:2px solid var(--thunder-blue);
+    padding:8px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    position:relative; z-index:1;
+  }
+  .footer-left { font-family:'Barlow Condensed',sans-serif; font-size:9.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; }
+  .footer-center { font-size:8.5px; color:#3a5a7a; text-align:center; max-width:560px; line-height:1.5; }
+  .footer-right { font-family:'Barlow Condensed',sans-serif; font-size:9.5px; color:var(--text-dim); text-align:right; text-transform:uppercase; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="accent-bar"></div>
+    <div class="header-titles">
+      <div class="eyebrow">Rapid Environmental Health Impact Assessment · HS A610 Environmental &amp; Occupational Health · Spring 2026</div>
+      <h1><span class="blue">Continental Coliseum</span>
+        <span class="sub">Health Impacts of Arena Development on Downtown Oklahoma City &amp; the Deep Deuce Neighborhood</span>
+      </h1>
+    </div>
+    <div class="header-pills">
+      <div class="pill"><div class="pill-val">$900M</div><div class="pill-label">Arena Cost</div></div>
+      <div class="pill"><div class="pill-val or">750K</div><div class="pill-label">Sq Ft Facility</div></div>
+      <div class="pill"><div class="pill-val gd">3 yr</div><div class="pill-label">Construction</div></div>
+      <div class="pill"><div class="pill-val">&lt;1 mi</div><div class="pill-label">to Deep Deuce</div></div>
+      <div class="pill"><div class="pill-val or">2028</div><div class="pill-label">Target Open</div></div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-name">Ashley Hepler</div>
+      <div class="meta-detail">MPH Public Practice Student<br>University of Alaska Anchorage<br>Environmental &amp; Occupational Health</div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-band">
+    <div class="intro-text">
+      In December 2023, OKC voters approved a <strong>$900M arena</strong> one block north of the Paycom Center. Demolition began April 2025; groundbreaking occurred March 26, 2026, targeting the <strong>2028–29 NBA season</strong>. This Rapid EHIA evaluates health risks to surrounding communities — particularly <strong>Deep Deuce</strong>, a neighborhood with over a century of externally imposed displacement — across three primary impact areas. All three were assessed to pose <strong>increased risk</strong> to vulnerable populations. Secondary hazards (occupational safety and severe weather) are also addressed.
+    </div>
+  </div>
+
+  <!-- BODY: 5 COLUMNS -->
+  <div class="body">
+
+    <!-- 01 AIR QUALITY -->
+    <div class="col">
+      <div class="col-strip s-blue"></div>
+      <div class="col-header-row">
+        <div class="col-num">01</div>
+        <div class="col-icon">🌫️</div>
+        <div class="col-title">Construction Air Quality</div>
+      </div>
+
+      <div class="section-label">Baseline Burden</div>
+      <div class="body-text">OKC ranks <strong>33rd worst nationally</strong> for ground-level ozone and received an <strong>"F" grade</strong> from the American Lung Association (2026). Asthma-related ED visits are highest in low-income, minority neighborhoods — Deep Deuce children face a compounded vulnerability.</div>
+
+      <div class="data-box">
+        <div class="data-stat">41.1%</div>
+        <div class="data-desc">Children in Deep Deuce below poverty line — higher than 97.6% of all U.S. neighborhoods (Neighborhood Scout, n.d.)</div>
+      </div>
+      <div class="data-box or">
+        <div class="data-stat or">7th</div>
+        <div class="data-desc">Highest asthma-related ED visit rate nationally (AAFA, 2025)</div>
+      </div>
+      <div class="data-box">
+        <div class="data-stat">8 days</div>
+        <div class="data-desc">Avg. annual unhealthy ozone days in OKC — baseline before construction begins</div>
+      </div>
+
+      <div class="section-label">Construction Pathway</div>
+      <div class="body-text">Diesel excavators, cranes &amp; mixers will continuously release <strong>PM₂.₅, PM₁₀, NOₓ &amp; fugitive dust</strong> over 3 years within &lt;1 mile of Deep Deuce. Short- and long-term PM₂.₅ exposure causes reduced lung function, asthma exacerbation &amp; cardiovascular risk (Pope &amp; Dockery, 2006), disproportionately affecting children, elderly, and those with preexisting conditions.</div>
+
+      <div class="section-label">Recommendations</div>
+      <ul class="recs-list">
+        <li><strong>Dust Mitigation Plan:</strong> Water suppression &amp; wheel wash stations per EPA best practices throughout construction</li>
+        <li><strong>Independent Air Monitoring:</strong> Real-time, publicly accessible data in Deep Deuce &amp; Bricktown throughout construction</li>
+        <li><strong>Ozone Day Restrictions:</strong> Limit heavy diesel operations when AQI reaches "unhealthy for sensitive groups" (April–November)</li>
+      </ul>
+    </div>
+
+    <!-- 02 HOUSING -->
+    <div class="col">
+      <div class="col-strip s-gold"></div>
+      <div class="col-header-row">
+        <div class="col-num">02</div>
+        <div class="col-icon">🏠</div>
+        <div class="col-title">Housing Affordability &amp; Displacement</div>
+      </div>
+
+      <div class="section-label">Baseline Crisis</div>
+      <div class="body-text">Oklahoma faces a severe affordable housing shortage. <strong>7 in 10</strong> extremely low-income renter families spend over 50% of income on rent; only <strong>38 units</strong> exist per 100 extremely low-income households statewide — leaving Deep Deuce residents highly exposed to price-driven displacement.</div>
+
+      <div class="data-box gd">
+        <div class="data-stat gd">+44.4%</div>
+        <div class="data-desc">Median rent increase in Deep Deuce (zip 73104) from 2007–11 to 2017–21 (ACS 5-year estimates)</div>
+      </div>
+      <div class="data-box gd">
+        <div class="data-stat gd">+64.9%</div>
+        <div class="data-desc">Median home value increase in 73104 over same period — pre-groundbreaking</div>
+      </div>
+
+      <div class="section-label">Arena Effect Evidence</div>
+      <div class="body-text">Tu (2005) found homes nearest to FedEx Field saw the greatest property appreciation. Barclays Center (Brooklyn) linked to a <strong>90% median rent increase</strong> since 2004, with developer missing 40% of promised affordable units 22 years later (Brand, 2025). Propheter (2017): commercial rents drop ~3.7% per additional 1,000ft from an arena — indicating concentrated pressure on immediately adjacent neighborhoods.</div>
+
+      <div class="section-label">Recommendations</div>
+      <ul class="recs-list">
+        <li><strong>Expand CBA:</strong> Add rent stabilization &amp; right-to-return provisions for Deep Deuce residents via MAPS 4</li>
+        <li><strong>Mandatory Affordable Units:</strong> Require all new developments to allocate a % of units to affordable housing</li>
+        <li><strong>Displacement Monitoring:</strong> Annual affordability index for 73104 beginning immediately through 2038</li>
+      </ul>
+    </div>
+
+    <!-- 03 MENTAL HEALTH -->
+    <div class="col">
+      <div class="col-strip s-orange"></div>
+      <div class="col-header-row">
+        <div class="col-num">03</div>
+        <div class="col-icon">🧠</div>
+        <div class="col-title">Mental Health of Displacement</div>
+      </div>
+
+      <div class="section-label">Baseline Mental Health Burden</div>
+      <div class="body-text">Oklahoma's youth mental health data reveals a significant crisis driven in part by housing instability. Involuntary displacement is a known, measurable driver of adverse mental health outcomes for both adults and children.</div>
+
+      <div class="data-box or">
+        <div class="data-stat or">55%</div>
+        <div class="data-desc">OKC middle &amp; high schoolers reporting moderate-to-high psychological distress (Healthy Minds, 2025)</div>
+      </div>
+      <div class="data-box or">
+        <div class="data-stat or">82.4%</div>
+        <div class="data-desc">Oklahoma middle/high schoolers reporting moderate-to-high depressive symptoms statewide</div>
+      </div>
+      <div class="data-box">
+        <div class="data-stat">83%</div>
+        <div class="data-desc">McKinney-Vento students in Oklahoma displaced due to eviction or economic hardship</div>
+      </div>
+
+      <div class="section-label">Displacement Effects</div>
+      <div class="body-text">Eviction is associated with <strong>depression, insomnia &amp; elevated suicide mortality lasting years</strong> (Alidoust &amp; Huang, 2021). For children, eviction disrupts neurodevelopment and mental health (Ramphal et al., 2023). Moving also severs social networks, reduces healthcare access &amp; damages sense of community — harm amplified in a neighborhood with Deep Deuce's history.</div>
+
+      <div class="section-label">Recommendations</div>
+      <ul class="recs-list">
+        <li><strong>Culturally Competent Services:</strong> Accessible mental health resources during &amp; after construction for Deep Deuce residents</li>
+        <li><strong>Community Protections:</strong> Zoning preservation of gathering spaces to safeguard social infrastructure</li>
+        <li><strong>Monitoring:</strong> Baseline mental health assessment in 73104; 2- and 5-year follow-up intervals</li>
+      </ul>
+    </div>
+
+    <!-- 04 EJ CONTEXT + OSHA -->
+    <div class="col">
+      <div class="col-strip s-teal"></div>
+      <div class="col-header-row">
+        <div class="col-num">04</div>
+        <div class="col-icon">⚖️</div>
+        <div class="col-title">Environmental Justice Context</div>
+      </div>
+
+      <div class="section-label">Deep Deuce · A Century of Displacement</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1906</div>
+          <div class="tl-text">"Alfalfa" Bill Murray advocates for Jim Crow laws; Deep Deuce legally confined as segregated Black neighborhood</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1920s–30s</div>
+          <div class="tl-text">Thriving Black community — businesses, jazz (Jimmy Rushing, Charlie Christian), Calvary Baptist Church (MLK sermon 1951; NAACP 1952; sit-in organizing 1957)</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1960s–70s</div>
+          <div class="tl-text">I.M. Pei Plan demolishes 447 downtown buildings; promised "Galleria" never built — replaced by a parking garage</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1976</div>
+          <div class="tl-text">I-235 bisects Deep Deuce along NE 2nd; families forcibly relocated to JFK neighborhood; historic businesses demolished</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Today</div>
+          <div class="tl-text">1,393 White vs. 459 Black residents — a demographic legacy of forced displacement; 41.1% of children in poverty</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2026–</div>
+          <div class="tl-text">Continental Coliseum construction begins — without adequate housing or air quality protections in place</div>
+        </div>
+      </div>
+
+      <hr class="micro">
+
+      <div class="section-label">Other Hazards · Occupational Health (OSHA "Big 4")</div>
+      <div class="tag-strip">
+        <span class="tag">Falls · 29 CFR 1926M</span>
+        <span class="tag">Struck-By · 1926CC</span>
+        <span class="tag">Caught-In · 1926O/P</span>
+        <span class="tag">Electrocution · 1926K</span>
+      </div>
+      <div class="body-text">15.9% of Oklahoma construction workers are Hispanic/Latino — multilingual safety training required per OSHA. Multiple subcontractors over 3 years compound enforcement gaps and injury underreporting risk.</div>
+      <ul class="recs-list">
+        <li><strong>Multilingual Training:</strong> Documented in all primary workforce languages by Flintco/Mortenson</li>
+        <li><strong>Pro-Reporting Culture:</strong> Workers must be protected from retribution for injury reporting</li>
+      </ul>
+    </div>
+
+    <!-- 05 CONCLUSION -->
+    <div class="col">
+      <div class="col-strip s-purple"></div>
+      <div class="col-header-row">
+        <div class="col-num">05</div>
+        <div class="col-icon">📋</div>
+        <div class="col-title">Conclusion &amp; Future Monitoring</div>
+      </div>
+
+      <div class="badge">▲ All Three Primary Risks: Increased</div>
+
+      <div class="conclusion-box">
+        <div class="conclusion-text">
+          The Continental Coliseum represents a generational investment in OKC — but its development risks repeating <strong>over 100 years of externally imposed harm</strong> to Deep Deuce residents. The Community Benefits Agreement, while a step forward, does not address housing protections, air quality monitoring, or mental health impacts.<br><br>
+          <strong>Without deliberate safeguards, vulnerable residents — disproportionately children, low-income families, and the elderly — will bear the cost of a project that benefits the broader city.</strong><br><br>
+          The Continental Coliseum can be both an asset and a responsible neighbor. The question is whether leaders will act on the evidence.
+        </div>
+      </div>
+
+      <hr class="micro">
+
+      <div class="section-label">Severe Weather Risk</div>
+      <div class="body-text">Oklahoma averages <strong>59.4 tornadoes/year</strong>. OKC has no public shelter infrastructure. A tornado during an event with <strong>17,000+ attendees</strong> poses mass-casualty risk; NWS warns of only 5–10 min advance notice.</div>
+      <ul class="recs-list">
+        <li><strong>Public Severe Weather Plan</strong> with staff roles &amp; patron communication before opening</li>
+        <li><strong>City Ordinance:</strong> FEMA-certified safe rooms required in all new residential/multi-unit construction</li>
+      </ul>
+
+      <hr class="micro">
+
+      <div class="section-label">Data Gaps &amp; Future Monitoring</div>
+      <ul class="recs-list">
+        <li>No Deep Deuce–specific air quality data; metro data underestimates local PM₂.₅/ozone exposure burden</li>
+        <li>ACS housing data ends 2021; post-vote displacement may already be underway &amp; untracked</li>
+        <li>No baseline mental health data for zip 73104 — urgently needed prior to further development</li>
+        <li>Annual housing affordability &amp; displacement tracking for 73104 through 2038; annual occupational injury rates by contractor</li>
+      </ul>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">UAA · HS A610 Environmental &amp; Occupational Health · Spring 2026</div>
+    <div class="footer-center">Key References: American Lung Association (2026) · Alidoust &amp; Huang (2021) · Desmond &amp; Kimbro (2015) · Pope &amp; Dockery (2006) · Tu (2005) · Propheter (2017) · Ramphal et al. (2023) · Airgood-Obrycki et al. (2025) · AAFA (2025) · U.S. Census ACS 5-Year Estimates, Zip 73104</div>
+    <div class="footer-right">Ashley Hepler · Rapid EHIA · Continental Coliseum · OKC</div>
+  </div>
+
+</div><!-- /poster -->
+</body>
+</html>
